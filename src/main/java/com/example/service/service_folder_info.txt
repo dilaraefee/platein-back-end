@@ -1,0 +1,12 @@
+The service layer holds business logic and service methods. 
+It is typically where you interact with the database through repositories and perform operations related to the domain of your application.
+
+What to put in the service folder:
+Business Logic: 
+Methods that define the core functionality of your application (e.g., processing data, performing calculations).
+
+Data Access Logic: 
+Interaction with the repository layer to fetch and manipulate data.
+
+Transaction Management: 
+You can define methods that handle database transactions, typically with @Transactional annotation

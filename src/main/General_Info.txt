@@ -1,0 +1,55 @@
+Dependency Injection
+"Bir sınıfın bağımlı olduğu nesneleri kendisinin oluşturmaması, dışarıdan enjekte edilmesi yöntemidir."
+
+Örneğin, kendimiz new UserRepository() yapmıyoruz.
+Spring bunu bizim yerimize oluşturuyor ve @Autowired ile bize veriyor.
+
+Neden Kullanıyoruz?
+✅ Kod tekrarını azaltır (Her yerde new yapmaya gerek kalmaz).
+✅ Bağımlılıkları yönetir (Spring hangi nesneyi nerede nasıl yöneteceğini bilir).
+✅ Test yazmayı kolaylaştırır (Mock nesneler kullanarak bağımsız test yazabiliriz).
+✅ Singleton Nesne Kullanımı:
+
+Manuel oluşturursak, her çağırdığımızda yeni bir nesne yaratılır ve bellek kullanımı artar.
+Spring DI ile, bağımlılıkları Singleton olarak yönetir ve her yerde aynı nesneyi paylaşır.
+
+-------------------------------------------------------------------------------------------------------------
+
+UserRepository interface'ini yazmamızın sebebi:
+
+✅ Spring Data JPA'nın bizim için CRUD işlemlerini otomatik sağlamasıdır.
+
+Yani JpaRepository<User, Long> kullanarak,
+findById(), save(), deleteById() gibi temel DB işlemlerini manuel SQL yazmadan halledebiliriz.
+
+Özet:
+🛠 Elle SQL yazmaya gerek kalmadan veritabanı işlemlerini kolaylaştırır.
+⚡ Spring arka planda bunu otomatik bir nesne (Bean) olarak oluşturur.
+🔄 Service katmanında çağırarak DB ile etkileşim kurabiliriz. 🚀
+
+JpaRepository<User, Long> ifadesinde:
+
+User → Bu repository'nin çalışacağı model (entity) sınıfını belirtir.
+Long → Primary Key'in (ID'nin) veri tipini belirtir.
+
+-----------------------------------------------------------------------------------
+
+Spring Boot'un @SpringBootApplication anotasyonu varsayılan olarak kendi bulunduğu paketi ve alt paketleri tarar. 
+Şu an TabaqApplication.java dosyan tabaq paketinin içinde, bu yüzden sadece tabaq paketini ve onun altındaki dosyaları tarıyor.
+Parent folder içine koy
+
+----------------------------------------------------------------------------------------
+
+Eğer verinizi bir JSON veya Dictionary şeklinde (anahtar-değer çiftleri) gönderecekseniz ve bu veriyi bir nesne (sınıf) olarak kullanmak istemiyorsanız, 
+@RequestBody String kullanabilirsiniz. Bu şekilde, tüm gelen veriyi bir String olarak alırsınız ve ardından bu veriyi manuel olarak işleyebilirsiniz.
+
+-----------------------------------------------------------------------------------------------------
+
+@RequestBody Anotasyonunun Kullanımı
+@RequestBody anotasyonu, Spring'e gelen JSON verisini bir nesneye dönüştürmesini söyler.
+Bu anotasyon, Spring'in HttpMessageConverter mekanizmasını kullanarak JSON verisini sınıfınıza dönüştürmesini sağlar.
+
+DTO sınıfının yapısı doğru olmalıdır (getter ve setter'lar).
+JSON formatı ile sınıf alanları arasında uyum olmalıdır (anahtarlar eşleşmeli).
+Jackson kütüphanesi otomatik olarak kullanılır ve veri dönüştürme işlemi yapılır.
+JSON verisindeki değerler Java sınıfındaki alan türleri ile uyumlu olmalıdır.

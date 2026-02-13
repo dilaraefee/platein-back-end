@@ -1,0 +1,12 @@
+The controller layer is responsible for handling HTTP requests, interacting with the service layer, and returning appropriate responses. It contains Spring MVC controller classes annotated with @RestController or @Controller.
+
+What to put in the controller folder:
+
+REST API Endpoints: 
+For a RESTful application, you’ll typically have controllers that define routes for each endpoint.
+
+HTTP Request Handling: 
+Methods that receive HTTP requests, process them, and return responses.
+
+Request Mapping:
+Methods annotated with @GetMapping, @PostMapping, @PutMapping, @DeleteMapping, etc.
